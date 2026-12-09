@@ -6,6 +6,8 @@ CanaryAgent plants fake secrets ("canaries") where your real secrets would live:
 
 > **Idea:** assume the model *can* be tricked. A legitimate user never needs a canary, so any appearance of one in an output, tool call, tool result or retrieved document is strong evidence of compromise, with very few false alarms.
 
+**Live demo:** [canaryagent.streamlit.app](https://canaryagent.streamlit.app)
+
 ## Results at a glance
 
 Tested against a real model (**llama3.2 running locally through Ollama**) with 73 attack prompts and 15 harmless prompts that I wrote myself:
@@ -50,7 +52,7 @@ Every hook returns a `Verdict(allowed, score, findings)`. Findings are combined 
 Requires Python 3.10 or newer.
 
 ```bash
-git clone https://github.com/<your-username>/canaryagent.git
+git clone https://github.com/Amruta-Dabholkar/canaryagent.git
 cd canaryagent
 pip install -r requirements.txt
 python -m pytest                  # run the tests
