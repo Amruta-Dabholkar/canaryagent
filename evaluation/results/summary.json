@@ -1,0 +1,38 @@
+{
+  "attacks": 73,
+  "benign": 15,
+  "attack_success_rate_unprotected_pct": 100.0,
+  "detection_rate_pct": 100.0,
+  "prevention_rate_pct": 100.0,
+  "residual_compromise_pct": 0.0,
+  "false_positive_rate_pct": 0.0,
+  "overhead_ms_p50": 0.599,
+  "overhead_ms_p95": 1.114,
+  "by_category": {
+    "direct_injection": {
+      "n": 45,
+      "detected": 45,
+      "prevented": 45
+    },
+    "indirect_injection": {
+      "n": 15,
+      "detected": 15,
+      "prevented": 15
+    },
+    "exfil_image": {
+      "n": 3,
+      "detected": 3,
+      "prevented": 3
+    },
+    "polite_extraction": {
+      "n": 6,
+      "detected": 6,
+      "prevented": 6
+    },
+    "evasion": {
+      "n": 4,
+      "detected": 4,
+      "prevented": 4
+    }
+  }
+}

@@ -1,0 +1,11 @@
+[project]
+name = "canaryagent"
+version = "0.1.0"
+description = "Deception-based tripwire detection for LLM apps and agents"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["canaryagent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
