@@ -1,7 +1,12 @@
 """Streamlit dashboard. Run: CANARY_DB=canaryagent.db streamlit run dashboard/app.py"""
 import os
+import pathlib
 import sqlite3
+import sys
 from contextlib import closing
+
+# Make the project root importable (Streamlit only adds the dashboard/ folder).
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 import altair as alt
 import pandas as pd
@@ -13,9 +18,32 @@ REQUIRED_TABLES = {"sessions", "events", "messages", "canaries"}
 st.set_page_config(page_title="CanaryAgent", layout="wide", initial_sidebar_state="collapsed")
 st.title("CanaryAgent: LLM tripwire dashboard")
 
+
+def ensure_demo_data():
+    """First start (for example on a fresh deployment): fill the database with the offline mock-model demo."""
+    if os.path.exists(DB) and os.path.getsize(DB) > 0:
+        return
+    from canaryagent import CanaryGuard, Config
+    from attacks.run_attacks import load_payloads, run_payload
+
+    try:
+        guard = CanaryGuard(Config(db_path=DB, alert_console=False))
+        for p in load_payloads():
+            run_payload(p, guard)
+    except Exception:
+        if os.path.exists(DB):
+            os.remove(DB)  # do not leave a half-built database behind
+        raise
+
+
 if not os.path.exists(DB) or os.path.getsize(DB) == 0:
-    st.warning(f"No data yet in '{DB}'. Run: python -m attacks.run_attacks --db {DB}")
-    st.stop()
+    with st.spinner("First start: generating demo data (about 10 seconds)..."):
+        try:
+            ensure_demo_data()
+        except Exception as e:
+            st.warning(f"No data yet in '{DB}' and automatic demo generation failed ({type(e).__name__}). "
+                       f"Run: python -m attacks.run_attacks --db {DB}")
+            st.stop()
 
 
 def q(sql, params=()):
