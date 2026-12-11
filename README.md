@@ -195,6 +195,3 @@ docs/            architecture and threat model
 - Stronger detection for paraphrased and encoded injections
 - Results on larger hosted models
 
-## License
-
-Add a license file before publishing (MIT is a common choice for portfolio projects).
